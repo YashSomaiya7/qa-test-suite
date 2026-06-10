@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "ShopEasy API Test Collection",
+    "description": "Manual API test cases for ShopEasy web application. Tests authentication, products, cart, and order endpoints. Author: Yash Somaiya",
+    "version": "1.0.0",
+    "author": "Yash Somaiya"
+  },
+  "tests": [
+    {
+      "id": "API-001",
+      "name": "POST /auth/login — valid credentials",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "qa_tester@shopeasy.com",
+        "password": "Test@1234"
+      },
+      "expected_status": 200,
+      "expected_response": {
+        "success": true,
+        "token": "string",
+        "user": {
+          "id": "integer",
+          "email": "string"
+        }
+      },
+      "assertions": [
+        "Status code is 200",
+        "Response contains auth token",
+        "Token is non-empty string",
+        "Response time under 2000ms"
+      ],
+      "result": "Pass",
+      "notes": "Token should be JWT format. Verify expiry is set."
+    },
+    {
+      "id": "API-002",
+      "name": "POST /auth/login — empty password",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "qa_tester@shopeasy.com",
+        "password": ""
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "success": false,
+        "error": "Password is required"
+      },
+      "assertions": [
+        "Status code is 400 (not 200)",
+        "No auth token returned",
+        "Error message is descriptive"
+      ],
+      "result": "Fail",
+      "notes": "BUG-101: Server returns 200 and logs user in with empty password. Authentication bypass confirmed."
+    },
+    {
+      "id": "API-003",
+      "name": "POST /auth/login — invalid email format",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "notanemail",
+        "password": "Test@1234"
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "success": false,
+        "error": "Invalid email format"
+      },
+      "assertions": [
+        "Status code is 400",
+        "Error message references email format"
+      ],
+      "result": "Fail",
+      "notes": "BUG-102: Invalid email format accepted. Server does not validate email structure."
+    },
+    {
+      "id": "API-004",
+      "name": "GET /products — fetch all products",
+      "method": "GET",
+      "endpoint": "/api/products",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": null,
+      "expected_status": 200,
+      "expected_response": {
+        "success": true,
+        "products": "array",
+        "count": "integer"
+      },
+      "assertions": [
+        "Status code is 200",
+        "Products array is not empty",
+        "Each product has: id, name, price, stock",
+        "Price values are positive numbers",
+        "Response time under 2000ms"
+      ],
+      "result": "Pass",
+      "notes": "Verify out-of-stock items are included with stock=0, not excluded."
+    },
+    {
+      "id": "API-005",
+      "name": "GET /products/search?q=keyboard — valid search",
+      "method": "GET",
+      "endpoint": "/api/products/search?q=keyboard",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": null,
+      "expected_status": 200,
+      "expected_response": {
+        "success": true,
+        "products": "array",
+        "query": "keyboard"
+      },
+      "assertions": [
+        "Status code is 200",
+        "Returns at least 1 result for 'keyboard'",
+        "All results contain 'keyboard' in name (case insensitive)"
+      ],
+      "result": "Pass",
+      "notes": "Also test: GET /products/search?q=keyboards — plural should return same results."
+    },
+    {
+      "id": "API-006",
+      "name": "POST /cart/add — add item to cart",
+      "method": "POST",
+      "endpoint": "/api/cart/add",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "product_id": 1,
+        "quantity": 2
+      },
+      "expected_status": 200,
+      "expected_response": {
+        "success": true,
+        "cart": {
+          "items": "array",
+          "subtotal": "number",
+          "item_count": "integer"
+        }
+      },
+      "assertions": [
+        "Status code is 200",
+        "Cart contains added item",
+        "Quantity matches request (2)",
+        "Subtotal = price x quantity",
+        "Item count reflects total quantity not unique items"
+      ],
+      "result": "Fail",
+      "notes": "BUG-103: item_count returns 1 (unique items) instead of 2 (total quantity)."
+    },
+    {
+      "id": "API-007",
+      "name": "POST /cart/add — out of stock item",
+      "method": "POST",
+      "endpoint": "/api/cart/add",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "product_id": 3,
+        "quantity": 1
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "success": false,
+        "error": "Product is out of stock"
+      },
+      "assertions": [
+        "Status code is 400",
+        "Item not added to cart",
+        "Clear error message returned"
+      ],
+      "result": "Pass",
+      "notes": "Product ID 3 (USB-C Hub) has stock=0. Server correctly rejects."
+    },
+    {
+      "id": "API-008",
+      "name": "POST /orders/checkout — verify tax calculation",
+      "method": "POST",
+      "endpoint": "/api/orders/checkout",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "cart_id": "{{cart_id}}",
+        "shipping_address": {
+          "street": "123 Test Street",
+          "city": "Toronto",
+          "province": "ON",
+          "postal": "M5V 1A1"
+        },
+        "payment": {
+          "card_number": "4111111111111111",
+          "expiry": "12/26",
+          "cvv": "123"
+        }
+      },
+      "expected_status": 200,
+      "expected_response": {
+        "success": true,
+        "order": {
+          "subtotal": "number",
+          "tax": "number",
+          "tax_rate": 0.13,
+          "total": "number",
+          "order_id": "string"
+        }
+      },
+      "assertions": [
+        "Status code is 200",
+        "Tax rate is 13% (Ontario HST)",
+        "Total = subtotal + tax",
+        "Order ID generated",
+        "Cart cleared after successful order"
+      ],
+      "result": "Fail",
+      "notes": "BUG-104: Tax not shown in cart before checkout. Checkout total surprises user."
+    },
+    {
+      "id": "API-009",
+      "name": "POST /contact — empty form submission",
+      "method": "POST",
+      "endpoint": "/api/contact",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "",
+        "email": "",
+        "message": ""
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "success": false,
+        "errors": {
+          "name": "Name is required",
+          "email": "Email is required",
+          "message": "Message is required"
+        }
+      },
+      "assertions": [
+        "Status code is 400",
+        "All 3 field errors returned",
+        "No contact record created"
+      ],
+      "result": "Fail",
+      "notes": "BUG-105: Server returns 200 and creates empty contact record."
+    },
+    {
+      "id": "API-010",
+      "name": "POST /newsletter/subscribe — duplicate email",
+      "method": "POST",
+      "endpoint": "/api/newsletter/subscribe",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "duplicate@test.com"
+      },
+      "expected_status": 409,
+      "expected_response": {
+        "success": false,
+        "error": "Email already subscribed"
+      },
+      "assertions": [
+        "Status code is 409 (Conflict)",
+        "Duplicate not created in database",
+        "Informative error message returned"
+      ],
+      "result": "Fail",
+      "notes": "BUG-107: Server returns 200 and creates duplicate subscription."
+    }
+  ],
+  "summary": {
+    "total_tests": 10,
+    "passed": 3,
+    "failed": 4,
+    "not_executed": 3,
+    "pass_rate": "43%",
+    "bugs_found": ["BUG-101", "BUG-102", "BUG-103", "BUG-104", "BUG-105", "BUG-107"],
+    "author": "Yash Somaiya",
+    "tool": "Postman (exported as JSON for GitHub)",
+    "note": "Import this file into Postman to run against a live ShopEasy instance"
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Portfolio Dashboard — Yash Somaiya</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f5;color:#1a1a1a;padding:24px}
+  h1{font-size:22px;font-weight:700;margin-bottom:4px}
+  .sub{font-size:13px;color:#666;margin-bottom:24px}
+  .sub a{color:#185fa5}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  .kpi{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:16px}
+  .kpi-label{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .kpi-value{font-size:28px;font-weight:700}
+  .kpi-sub{font-size:11px;color:#888;margin-top:4px}
+  .green{color:#2d6a2d}.red{color:#a32d2d}.amber{color:#7a4f00}.blue{color:#185fa5}
+  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:18px}
+  .card-title{font-size:13px;font-weight:600;color:#555;margin-bottom:14px}
+  .bug-table{width:100%;border-collapse:collapse;font-size:12px}
+  .bug-table th{text-align:left;padding:8px 10px;background:#f9f9f9;border-bottom:1px solid #eee;font-size:11px;font-weight:600;color:#666}
+  .bug-table td{padding:8px 10px;border-bottom:1px solid #f5f5f5}
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+  .sev-critical{background:#FCEBEB;color:#A32D2D}
+  .sev-high{background:#FAEEDA;color:#7a4f00}
+  .sev-medium{background:#E6F1FB;color:#0C447C}
+  .sev-low{background:#EAF3DE;color:#27500A}
+  .status-open{background:#FAEEDA;color:#7a4f00}
+  .status-fixed{background:#EAF3DE;color:#27500A}
+  .project-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+  .project-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:16px}
+  .project-name{font-size:14px;font-weight:600;margin-bottom:8px}
+  .project-meta{font-size:12px;color:#888;margin-bottom:10px}
+  .progress-wrap{margin-bottom:6px}
+  .progress-label{font-size:11px;display:flex;justify-content:space-between;margin-bottom:3px;color:#555}
+  .progress-track{background:#f0f0f0;border-radius:4px;height:8px}
+  .progress-fill{height:8px;border-radius:4px}
+  .fill-green{background:#3B6D11}
+  .fill-red{background:#A32D2D}
+  .fill-blue{background:#378ADD}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#666;margin-bottom:10px}
+  .legend span{display:flex;align-items:center;gap:4px}
+  .ld{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+  .skill-tag{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:10px 12px;font-size:12px}
+  .skill-tag strong{display:block;font-size:13px;margin-bottom:2px;color:#1a1a2e}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .cta-btn{padding:10px 20px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;border:none;cursor:pointer}
+  .cta-primary{background:#1a1a2e;color:#fff}
+  .cta-secondary{background:#e94560;color:#fff}
+  .cta-outline{background:#fff;color:#1a1a2e;border:1px solid #1a1a2e}
+  @media(max-width:700px){.kpi-grid{grid-template-columns:1fr 1fr}.charts-row{grid-template-columns:1fr}.project-row{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<h1>QA Portfolio Dashboard — Yash Somaiya</h1>
+<p class="sub">Manual QA Testing | Web · Ecommerce · Fintech · HTML5 Ads | 
+  <a href="https://github.com/YashSomaiya7/qa-test-suite" target="_blank">GitHub Repo</a> &nbsp;|&nbsp; 
+  <a href="test-app/index.html" target="_blank">Live Test App</a>
+</p>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-label">Test cases</div>
+    <div class="kpi-value blue">134</div>
+    <div class="kpi-sub">Across 4 project types</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Bugs documented</div>
+    <div class="kpi-value red">12</div>
+    <div class="kpi-sub">Critical to Low severity</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Avg pass rate</div>
+    <div class="kpi-value green">94%</div>
+    <div class="kpi-sub">Across all executions</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Platforms tested</div>
+    <div class="kpi-value amber">6+</div>
+    <div class="kpi-sub">iOS · Android · 4 browsers</div>
+  </div>
+</div>
+
+<div class="project-row">
+  <div class="project-card">
+    <div class="project-name">Web Application</div>
+    <div class="project-meta">Smoke · Auth · Forms · Responsive · Performance</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Pass rate</span><span>92%</span></div>
+      <div class="progress-track"><div class="progress-fill fill-green" style="width:92%"></div></div>
+    </div>
+    <div style="font-size:11px;color:#888">49 test cases · 4 bugs found</div>
+  </div>
+  <div class="project-card">
+    <div class="project-name">Ecommerce Store</div>
+    <div class="project-meta">Browse · Cart · Checkout · Payment · Mobile</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Pass rate</span><span>96%</span></div>
+      <div class="progress-track"><div class="progress-fill fill-green" style="width:96%"></div></div>
+    </div>
+    <div style="font-size:11px;color:#888">48 test cases · 2 bugs found</div>
+  </div>
+  <div class="project-card">
+    <div class="project-name">Fintech App</div>
+    <div class="project-meta">Auth · Transfers · Security · Notifications</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Pass rate</span><span>100%</span></div>
+      <div class="progress-track"><div class="progress-fill fill-green" style="width:100%"></div></div>
+    </div>
+    <div style="font-size:11px;color:#888">37 test cases · 1 bug found</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="card">
+    <div class="card-title">Bugs by severity</div>
+    <div class="legend">
+      <span><span class="ld" style="background:#A32D2D"></span>Critical</span>
+      <span><span class="ld" style="background:#BA7517"></span>High</span>
+      <span><span class="ld" style="background:#185FA5"></span>Medium</span>
+      <span><span class="ld" style="background:#3B6D11"></span>Low</span>
+    </div>
+    <div style="position:relative;height:200px">
+      <canvas id="bugChart" role="img" aria-label="Doughnut chart of bugs by severity"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Test cases by project</div>
+    <div style="position:relative;height:220px">
+      <canvas id="tcChart" role="img" aria-label="Bar chart of test cases by project"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:24px">
+  <div class="card-title">Bug tracker</div>
+  <table class="bug-table">
+    <thead>
+      <tr>
+        <th>Bug ID</th>
+        <th>Description</th>
+        <th>Project</th>
+        <th>Severity</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>BUG-001</td><td>Login accepts empty password</td><td>Web App</td><td><span class="badge sev-high">High</span></td><td><span class="badge status-fixed">Fixed</span></td></tr>
+      <tr><td>BUG-002</td><td>Promo code total not updating in cart</td><td>Ecommerce</td><td><span class="badge sev-high">High</span></td><td><span class="badge status-fixed">Fixed</span></td></tr>
+      <tr><td>BUG-003</td><td>Playable ad freezes on Android second tap</td><td>HTML5 Ad</td><td><span class="badge sev-high">High</span></td><td><span class="badge status-fixed">Fixed</span></td></tr>
+      <tr><td>BUG-004</td><td>Transfer confirmation shows wrong recipient</td><td>Fintech</td><td><span class="badge sev-medium">Medium</span></td><td><span class="badge status-fixed">Fixed</span></td></tr>
+      <tr><td>BUG-005</td><td>Search returns no results for plural keywords</td><td>Ecommerce</td><td><span class="badge sev-low">Low</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-101</td><td>Login accepts empty password (ShopEasy)</td><td>ShopEasy App</td><td><span class="badge sev-high">High</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-102</td><td>Invalid email format accepted at login</td><td>ShopEasy App</td><td><span class="badge sev-high">High</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-103</td><td>Cart count shows unique items not total qty</td><td>ShopEasy App</td><td><span class="badge sev-medium">Medium</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-104</td><td>Tax not shown in cart — surprise at checkout</td><td>ShopEasy App</td><td><span class="badge sev-medium">Medium</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-105</td><td>Contact form submits with all fields empty</td><td>ShopEasy App</td><td><span class="badge sev-medium">Medium</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-106</td><td>Search fails with trailing space</td><td>ShopEasy App</td><td><span class="badge sev-low">Low</span></td><td><span class="badge status-open">Open</span></td></tr>
+      <tr><td>BUG-107</td><td>Newsletter accepts duplicate subscriptions</td><td>ShopEasy App</td><td><span class="badge sev-low">Low</span></td><td><span class="badge status-open">Open</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" style="margin-bottom:24px">
+  <div class="card-title">Skills demonstrated</div>
+  <div class="skills-grid">
+    <div class="skill-tag"><strong>Manual Testing</strong>Functional, regression, smoke, exploratory</div>
+    <div class="skill-tag"><strong>Bug Reporting</strong>JIRA/Trello format, severity, steps to reproduce</div>
+    <div class="skill-tag"><strong>Test Planning</strong>Scope, entry/exit criteria, risk register</div>
+    <div class="skill-tag"><strong>Cross-Browser</strong>Chrome, Firefox, Safari, Edge</div>
+    <div class="skill-tag"><strong>Mobile Testing</strong>iOS, Android — real device + emulation</div>
+    <div class="skill-tag"><strong>API Testing</strong>Postman-style JSON collection, REST endpoints</div>
+    <div class="skill-tag"><strong>Agile/Scrum</strong>Sprint cycles, Trello boards, Slack collaboration</div>
+    <div class="skill-tag"><strong>HTML5 Ad QA</strong>Disney, EA, King, Netflix, Nintendo campaigns</div>
+    <div class="skill-tag"><strong>Security Testing</strong>Auth bypass, XSS, SQL injection, session mgmt</div>
+  </div>
+</div>
+
+<div class="cta-row">
+  <a class="cta-btn cta-primary" href="https://github.com/YashSomaiya7/qa-test-suite" target="_blank">View GitHub Repo</a>
+  <a class="cta-btn cta-secondary" href="test-app/index.html" target="_blank">Open Live Test App</a>
+  <a class="cta-btn cta-outline" href="test-plan/test_plan.md" target="_blank">View Test Plan</a>
+</div>
+
+<script>
+new Chart(document.getElementById("bugChart"),{
+  type:"doughnut",
+  data:{
+    labels:["Critical (0)","High (5)","Medium (4)","Low (3)"],
+    datasets:[{
+      data:[0,5,4,3],
+      backgroundColor:["#A32D2D","#BA7517","#185FA5","#3B6D11"],
+      borderWidth:0,hoverOffset:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:"60%",plugins:{legend:{display:false}}}
+});
+
+new Chart(document.getElementById("tcChart"),{
+  type:"bar",
+  data:{
+    labels:["Web App","Ecommerce","Fintech","HTML5 Ads"],
+    datasets:[{
+      label:"Test Cases",
+      data:[49,48,37,16],
+      backgroundColor:["#378ADD","#3B6D11","#BA7517","#534AB7"],
+      borderRadius:4,borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{grid:{color:"rgba(0,0,0,0.05)"},ticks:{font:{size:11}}},
+      x:{grid:{display:false},ticks:{font:{size:11}}}
+    }
+  }
+});
+</script>
+</body>
+</html>
