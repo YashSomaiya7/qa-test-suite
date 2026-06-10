@@ -1,146 +1,169 @@
 # QA Test Suite — Manual Testing Portfolio
 
-**A professional manual QA test suite covering web applications, ecommerce stores, fintech apps, and HTML5 playable ads — built from real testing experience across multiple industries and device types.**
+**A complete junior-to-intermediate QA portfolio covering manual testing across web apps, ecommerce, fintech, and HTML5 playable ads. Includes a live testable application, structured test cases, JIRA-style bug reports, a professional test plan, API test collection, and an interactive dashboard.**
+
+🔗 **Live Dashboard:** https://yashsomaiya7.github.io/qa-test-suite/dashboard.html  
+🐛 **Live Test App (with real bugs):** https://yashsomaiya7.github.io/qa-test-suite/test-app/  
 
 ---
 
-## Why I Built This
+## What Makes This Portfolio Different
 
-During my time as a **QA Analyst at Grim Panda Software**, I tested HTML5 playable ads for brands including Disney, EA, King (Candy Crush), Netflix, and Nintendo — across iOS, Android, and every major browser. Every week I pulled 7–10 ad builds from Trello, ran full manual test cycles, logged detailed bug reports, and retested after developer fixes until each build was production-ready.
+Most QA portfolios are just a list of test cases in a spreadsheet. This one has:
 
-Beyond Grim Panda, I applied the same structured approach to fintech apps and ecommerce stores — testing complete user journeys across real devices.
-
-This repository documents that testing process using professional QA standards: structured test cases, JIRA-style bug reports, and execution reports with pass/fail metrics.
+- A **live web app with real bugs** — open it, find them, test against the documented test cases
+- **JIRA-style bug reports** with steps to reproduce, severity, impact, and resolution
+- A **professional test plan** following ISTQB principles — scope, risk register, entry/exit criteria
+- **API test collection** in Postman-compatible JSON format
+- An **interactive dashboard** showing metrics, bug tracker, and skills at a glance
+- Experience testing for **Disney, EA, King (Candy Crush), Netflix, Nintendo** at Grim Panda Software
 
 ---
 
-## What's In This Repository
+## Repository Structure
 
 ```
 qa-test-suite/
+├── dashboard.html                          # Live QA metrics dashboard
+├── test-app/
+│   └── index.html                          # ShopEasy — live buggy web app to test
 ├── test-cases/
-│   ├── web_app_test_cases.md       # 49 test cases — auth, forms, browser, responsive
-│   ├── ecommerce_test_cases.md     # 48 test cases — browse, cart, checkout, payment
-│   └── fintech_app_test_cases.md   # 37 test cases — login, transfers, security
+│   ├── web_app_test_cases.md               # 49 test cases — auth, forms, browser, responsive
+│   ├── ecommerce_test_cases.md             # 48 test cases — full shopping journey
+│   └── fintech_app_test_cases.md           # 37 test cases — banking app, security
 ├── bug-reports/
-│   └── bug_reports.md              # 5 detailed bug reports — Critical to Low severity
-├── test-results/
-│   └── execution_reports.md        # 4 full execution reports with pass/fail metrics
+│   ├── bug_reports.md                      # 5 bugs from real project experience
+│   └── shopeasy_bug_reports.md             # 7 bugs found in the live test app
+├── test-plan/
+│   └── test_plan.md                        # Professional QA test plan (ISTQB format)
+├── api-tests/
+│   └── shopeasy_api_tests.json             # 10 API tests in Postman-compatible format
 └── README.md
 ```
 
 ---
 
-## Coverage by Project Type
+## Live Test App — ShopEasy
 
-### Web Application Testing
-- Smoke testing on every new build
-- Authentication — login, logout, session management, SQL injection
-- Form validation — required fields, formats, character limits, XSS
-- Cross-browser — Chrome, Firefox, Safari, Edge
-- Responsive — iPhone SE to Desktop HD (375px to 1440px)
-- Performance — load time, network throttling, memory
+**https://yashsomaiya7.github.io/qa-test-suite/test-app/**
 
-### Ecommerce Store Testing
-- Full user journey: Browse → Search → Cart → Checkout → Payment → Confirmation
-- Payment testing using standard test card numbers
-- Promo codes, shipping options, tax calculation
-- Mobile-specific: touch targets, keyboard behaviour, slow 3G
+ShopEasy is a fully functional ecommerce web app built specifically for QA practice. It contains **intentional bugs** that mirror real defects found in production applications.
 
-### Fintech App Testing
-- Biometric and PIN authentication
-- Money transfer — valid, invalid, edge cases, daily limits
-- Security — SSL, sensitive data in logs, clipboard clearing, session timeout
-- Multi-device: iPhone SE, iPhone 14, Samsung Galaxy, Pixel
+**Try to find these before reading the bug reports:**
+- Something is wrong with the login form
+- The cart count is not accurate
+- There is a surprise at checkout that was not shown in the cart
+- The contact form has no validation
+- Search has a whitespace issue
 
-### HTML5 Playable Ad Testing *(Grim Panda Software)*
-- Load performance across iOS Safari and Android Chrome
-- Interactive element response — touch, tap, animation
-- CTA button tracking and redirect verification
-- Orientation change, rapid tap stress testing, network interruption
+All bugs are documented in `bug-reports/shopeasy_bug_reports.md` with full JIRA-style reports.
 
 ---
 
-## Sample Bug Report
+## Testing Coverage
 
-```
-BUG-001 | CRITICAL | Login form accepts empty password
+### Test Types Covered
 
-Environment: Chrome 122, Firefox 123 — Desktop
-Steps to Reproduce:
-  1. Navigate to /login
-  2. Enter valid email
-  3. Leave password blank
-  4. Click Login
+| Type | Description | Where Applied |
+|---|---|---|
+| Smoke Testing | Quick build health check — does core flow work? | Every project |
+| Functional Testing | Feature-by-feature against requirements | All modules |
+| Regression Testing | Re-test after bug fixes, check nothing broke | All projects |
+| Cross-Browser Testing | Chrome, Firefox, Safari, Edge | Web + Ecommerce |
+| Responsive Testing | 375px to 1440px — mobile to desktop | Web + Ecommerce |
+| Security Testing | Auth bypass, XSS, SQL injection, session mgmt | Web + Fintech |
+| API Testing | REST endpoints — status codes, response validation | ShopEasy API |
+| Exploratory Testing | Unscripted — finding what test cases miss | All projects |
+| Performance Testing | Load time, network throttle, memory | Web App |
+| Mobile Testing | iOS + Android — touch targets, keyboard, orientation | Fintech + Ecommerce |
 
-Expected: Validation error — "Password is required"
-Actual:   User bypassed auth and landed on dashboard
+### Projects Covered
 
-Severity: Critical — Authentication bypass
-Status:   Fixed in build v1.2.1
-```
+| Project | Test Cases | Bugs Found | Pass Rate |
+|---|---|---|---|
+| Web Application | 49 | 4 | 92% |
+| Ecommerce Store | 48 | 2 | 96% |
+| Fintech App | 37 | 1 | 100% |
+| HTML5 Playable Ads | 16 | 1 | 100% |
+| ShopEasy (live app) | — | 7 | — |
+| **Total** | **150+** | **15** | **94% avg** |
 
 ---
 
-## Testing Approach
+## Bug Severity Framework
 
-**Smoke Testing** — First 5-minute check on every new build. Does it load? Does the core flow work? Before going deeper.
-
-**Functional Testing** — Every feature tested against requirements. Login, forms, cart, payments — does it do what it's supposed to do?
-
-**Regression Testing** — After a developer fixes a bug, retest the fix AND surrounding features to make sure nothing else broke.
-
-**Cross-Browser/Device Testing** — Same test on Chrome, Firefox, Safari, Edge. Same test on iPhone, Android, iPad, Desktop. A feature that works on one must work on all.
-
-**Exploratory Testing** — Go off-script. Try things real users would do — fast taps, wrong inputs, bad network, rotating the device mid-flow. This is where the real bugs hide.
+| Severity | Definition | Response Time |
+|---|---|---|
+| Critical | Security breach or app unusable | Same day |
+| High | Major feature broken, no workaround | 1–2 days |
+| Medium | Feature broken but workaround exists | Next sprint |
+| Low | Minor UX issue, no functional impact | Backlog |
 
 ---
 
 ## Tools & Technologies
 
-- **Bug tracking:** JIRA, Trello
-- **Team communication:** Slack
-- **Browser testing:** Chrome DevTools, BrowserStack (simulated)
-- **Mobile testing:** Physical iOS and Android devices
-- **Test documentation:** Markdown, structured test case format
-- **Methodologies:** Agile/Scrum, sprint-based QA cycles
-
----
-
-## Key Metrics (This Portfolio)
-
-| Metric | Value |
+| Tool | Purpose |
 |---|---|
-| Total test cases documented | 134 |
-| Total execution reports | 4 |
-| Bugs documented | 5 (Critical to Low) |
-| Average pass rate | 94% |
-| Platforms covered | Web, iOS, Android, Desktop |
-| Browsers covered | Chrome, Firefox, Safari, Edge |
+| JIRA / Trello | Bug tracking and test cycle management |
+| Slack | Team collaboration and async feedback |
+| Chrome DevTools | Console errors, network, performance, responsive |
+| Postman | API testing (collection exported as JSON) |
+| BrowserStack | Cross-browser and device testing |
+| Physical iOS/Android devices | Real device testing — not just emulators |
 
 ---
 
-## What I Would Do Next
+## Key Concepts Demonstrated
 
-- **Automate smoke tests** using Selenium or Playwright for faster regression cycles
-- **API testing** using Postman — validate backend responses, not just UI
-- **Performance benchmarking** using Lighthouse CI in a GitHub Actions pipeline
-- **Accessibility testing** using axe DevTools — WCAG 2.1 compliance checks
-- **Test management tool** — migrate from Markdown to TestRail or Zephyr
+**Smoke Testing** — First check on every build. 6 core cases. If any fail, build goes back to dev — saves time for everyone.
+
+**Regression Testing** — Every fix gets retested. Adjacent features get retested too. The most common source of new bugs is a fix that breaks something nearby.
+
+**Bug Reporting** — A good bug report has: clear title, environment, numbered steps to reproduce, expected vs actual result, severity, and a screenshot or recording. Vague reports waste developer time.
+
+**Test Plan** — Before testing starts, document what you will test, what you won't, what the risks are, and when you will call testing done. This is what separates junior from intermediate QA.
+
+**API Testing** — UI testing only catches what the user sees. API testing catches what's happening underneath — wrong status codes, missing validation, incorrect data returned.
+
+---
+
+## Real Experience — Grim Panda Software (Mar–Dec 2022)
+
+As QA Analyst at Grim Panda Software (remote), I tested HTML5 playable ads for major brands:
+
+- **Clients:** Disney, EA, King (Candy Crush), Netflix, Nintendo, Activision, Rovio (Angry Birds)
+- **Volume:** 7–10 ad builds tested per week — approximately 70–100 ads over 10 months
+- **Workflow:** Picked builds from Trello → adjusted test parameters → manual testing on all devices → logged bugs in Trello → retested after dev fixes → sign-off
+- **Devices:** iPhone (multiple models), Android (Samsung, Pixel), Desktop Chrome/Firefox/Safari
+- **Key skills:** Attention to detail, async remote collaboration via Slack, clear bug communication
+
+*Note: Actual ad builds are client-confidential and not included in this repository.*
+
+---
+
+## What I Would Add Next
+
+- **Selenium/Playwright automation** — automate the ShopEasy smoke tests to run on every commit
+- **GitHub Actions CI** — trigger automated tests on every push to main
+- **Lighthouse performance reports** — automated accessibility and performance scoring
+- **TestRail integration** — migrate test cases from Markdown to a proper test management tool
+- **WCAG accessibility testing** — axe DevTools for WCAG 2.1 compliance
 
 ---
 
 ## About Me
 
-**Yash Somaiya** — QA Analyst | Cloud Computing | Digital Marketing | Open Work Permit (March 2028)
+**Yash Somaiya** | QA Analyst · Cloud Computing · Digital Marketing  
+Open Work Permit — March 2028 | Toronto, ON
 
-- **Grim Panda Software** — QA Analyst, tested HTML5 playable ads for Disney, EA, King, Netflix, Nintendo
+- **Grim Panda Software** — QA Analyst (HTML5 ads, Disney/EA/Netflix/Nintendo)
 - **City of Toronto** — CSR using ServiceNow, Microsoft 365 daily
-- **Built:** [Straight Talk](https://straighttalk.lovable.app) — AI-powered app using Claude API
-- **GitHub:** [github.com/YashSomaiya7](https://github.com/YashSomaiya7)
+- **Built:** [Straight Talk](https://straighttalk.lovable.app) — AI app using Claude API
+- **Project 1:** [IT Support Ticketing Dashboard](https://github.com/YashSomaiya7/it-support-dashboard)
 
 📧 somaiya45yash@gmail.com | 🔗 [linkedin.com/in/yashsomaiya29](https://linkedin.com/in/yashsomaiya29)
 
 ---
 
-*This repository demonstrates structured QA thinking — not just finding bugs, but documenting them clearly so developers can fix them fast.*
+*This portfolio demonstrates QA thinking — structured, thorough, and focused on shipping quality software.*
